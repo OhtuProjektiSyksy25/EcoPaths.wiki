@@ -20,17 +20,17 @@
 
 
 ### Backend
+- `ComputeModel` has been renamed to `EdgeEnricher` that enriches preprocessed edges with AQI.
+- The backend API (endpoint) has been refactored to accept coordinates in GeoJSON format and convert them into projected `GeoDataFrame`s.
+- `GeoTransformer` utility has been introduced for seamless conversion between GeoJSON and `GeoDataFrame` formats.
+- `RouteService` has been updated to better handle input geometry and format route responses:
+    - Multimode route computation introduced: `fastest`, `best_aq`, `balanced`
+    - Buffer zone logic added to extract unique `tile_id`s and filter enriched edges
+    - Route summary generation introduced
+- New util `route_summary.py` has been created. `time_estimate` logic moved from `RouteService` to `utils/route_summary.py` for clearer separation of concerns.
+- `RouteAlgorithm` has been refactored to use `shapely.STRtree` for spatial indexing and `GeoPandas` for edge handling.
+- `OSMPreprocessor` improved to add `tile_id` metadata to every edge. Logic added to split edges that span multiple tiles for accurate tile-based indexing.
 
-- ComputeModel has been renamed to EdgeEnricher that enriches ready prepared edges with AQI.
--The backend API (endpoint) has been refactored to accept coordinates in GeoJSON format and convert them into projected GeoDataFrames
-- GeoTransformer utility has been introduced for seamless conversion between GeoJSON and GeoDataFrame formats
-- RouteService has been updated to better handle input geometry and format route responses. 
-    - Multimode-route computation has been introduced: fastest, best_aq, balanced.
-    - Buffer zone logic has been added to extract unique tile_ids and filter enriched edges from relevant tiles
-    - Route summary generation is introduced. 
-- New util `route_summary.py` has been created. `time_estimate` logic has been moved from RouteService to utils/route_summary.py for clearer separation of concerns.
-- RouteAlgorithm has been refactored to use shapely.STRtree for efficient spatial indexing and GeoPandas for edge data handling
-- OSMPreprocessor has been improved to add tile_id metadata to every edge during preprocessing. Logic to split edges that span multiple tiles has been implemented, ensuring accurate tile-based indexing and enrichment
 
 ### Database and cache
 
