@@ -38,3 +38,28 @@
 
 - Resource limits have been increased
 - Timeout has been increased
+
+## Sprint 4
+ 
+### Frontend
+
+### Backend
+- `RouteService` has been refactored to load and save edge data directly from the database instead of file-based storage  
+- Buffer-based tile selection has been added for routing via `get_tile_ids_by_buffer()` in `DatabaseClient`  
+- Database-backed routing has been integrated with enriched edge data  
+- `testarea` has been added to `AREA_SETTINGS` to enable faster local testing  
+- Redis startup has been included in `invoke run-all` for smoother development setup  
+- `OSMPreprocessor` has been split into two modules: `OSMDownloader` and `OSMPreprocessor` for better separation of concerns  
+
+### Database and Cache
+
+- The spatial data storage system has been overhauled  
+- File-based grid and edge storage has been replaced with full database-backed persistence using PostGIS  
+- `DatabaseClient` has been introduced to manage connections, table creation, and GeoDataFrame persistence  
+- Dynamic ORM models have been implemented via `db_models` for area-specific edge and grid tables  
+- PostGIS-based loading for edges and grid tiles has been integrated into both `OSMPreprocessor` and `Grid` modules  
+- Saving to the database has been made available via the manual `invoke populate-database` task  
+
+
+
+### Docker and OpenShift
