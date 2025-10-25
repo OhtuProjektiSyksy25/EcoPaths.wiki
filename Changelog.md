@@ -2,21 +2,22 @@
 
 ### Frontend
 
-- RouteForm has been refactored into SideBar
+- `RouteForm.tsx` has been refactored into `SideBar.tsx`
 - Time estimate appears on the sidebar only when a route exists
-- The location button has been moved from SideBar to MapComponent
+- The location button has been moved from `SideBar.tsx` to `MapComponent.tsx`
     - Clicking the location button no longer inserts the user's coordinates into the From input box
-- The From input box displays "Your location" as the first suggestion
-    - Clicking "Your location" sets the From field to the user's coordinates
-- MapComponent has been adjusted to remove vertical scrolling
-- All frontend css files are now in frontend/src/styles/
-- Some tests have been added for SideBar, LocationButton and MapComponent
+- The From input box displays "Use my current location" as the first suggestion
+    - Clicking "Use my current location" sets the From field to the user's coordinates
+- `MapComponent.tsx` has been adjusted to remove vertical scrolling
+- All frontend css files are now in `frontend/src/styles/`
+- Some tests have been added for `SideBar.tsx`, `LocationButton.tsx` and `MapComponent.tsx`
 - `fetchRoute` has been moved from `App.tsx` to `api/routeApi.ts` for better separation of concerns.
 - Route drawing logic has been extracted from `MapComponent.tsx` into a new hook: `hooks/useDrawRoutes.ts`. It is still imported and used in `MapComponent`.
 - The existing `types/` directory has been expanded with new type definitions:
   - `types/index.ts` now serves as a central export file and can be imported via `@type`.
   - New domain-specific type files have been added (e.g. `routes.ts`) to organize shared types more clearly.
 - Improved test coverage and added JSDoc-style documentation.
+- `SideBar.tsx` now shows three different route options. A descriptive title, a time estimate, the total length in km and the average AQI are shown for each route option.
 
 
 ### Backend
