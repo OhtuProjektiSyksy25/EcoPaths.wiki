@@ -31,7 +31,16 @@
 - New util `route_summary.py` has been created. `time_estimate` logic moved from `RouteService` to `utils/route_summary.py` for clearer separation of concerns.
 - `RouteAlgorithm` has been refactored to use `shapely.STRtree` for spatial indexing and `GeoPandas` for edge handling.
 - `OSMPreprocessor` improved to add `tile_id` metadata to every edge. Logic added to split edges that span multiple tiles for accurate tile-based indexing.
-
+- Grid system implemented for 500m × 500m spatial tiles:
+    - New `utils/grid.py` module created with `Grid` class
+    - Grid creates regular tile grids over geographic areas using `GeoPandas`
+    - Grid methods for querying tile IDs, centers, and spatial lookups
+    - Tiles stored with metadata: `tile_id`, `row`, `col`, `center_lon`, `center_lat`
+- Google Air Quality API integration:
+    - New `services/google_api_service.py` module created with `GoogleAPIService` class
+    - Fetches real-time air quality data (AQI) from Google Air Quality API
+    - `get_current_conditions()` method retrieves AQI for specific coordinates
+    - `get_aq_data_for_tiles()` fetches AQI for grid tiles
 
 ### Database and cache
 
