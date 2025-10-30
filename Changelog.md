@@ -60,6 +60,7 @@
 - `testarea` has been added to `AREA_SETTINGS` to enable faster local testing  
 - Redis startup has been included in `invoke run-all` for smoother development setup  
 - `OSMPreprocessor` has been split into two modules: `OSMDownloader` and `OSMPreprocessor` for better separation of concerns  
+- `geocode_forward` in `main.py` has been modified to only give autofill suggestions based on the chosen `area_config`. Unit tests have also been added for `geocode_forward`.
 
 ### Database and Cache
 
