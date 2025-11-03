@@ -53,7 +53,8 @@
  
 ### Frontend
 - `RouteSlider` added.
-- `DisplayContainer` renamed to `RouteInfoCard`. 
+- `DisplayContainer` renamed to `RouteInfoCard`.
+- Small icons added in front of the Input container for POIs.
 
 ### Backend
 - `RouteService` has been refactored to load and save edge data directly from the database instead of file-based storage 
@@ -64,6 +65,7 @@
 - Redis startup has been included in `invoke run-all` for smoother development setup  
 - `OSMPreprocessor` has been split into two modules: `OSMDownloader` and `OSMPreprocessor` for better separation of concerns  
 - `geocode_forward` in `main.py` has been modified to only give autofill suggestions based on the chosen `area_config`. Unit tests have also been added for `geocode_forward`.
+- POI are shown with a small icon on the side. New functions in main.py to identify them: def _build_full_address and def _compose_photon_suggestions.
 
 ### Database and Cache
 
