@@ -52,9 +52,12 @@
 ## Sprint 4
  
 ### Frontend
+- `RouteSlider` added.
+- `DisplayContainer` renamed to `RouteInfoCard`. 
 
 ### Backend
-- `RouteService` has been refactored to load and save edge data directly from the database instead of file-based storage  
+- `RouteService` has been refactored to load and save edge data directly from the database instead of file-based storage 
+- `RouteService` and `main` now support slider value for route fetching
 - Buffer-based tile selection has been added for routing via `get_tile_ids_by_buffer()` in `DatabaseClient`  
 - Database-backed routing has been integrated with enriched edge data  
 - `testarea` has been added to `AREA_SETTINGS` to enable faster local testing  
