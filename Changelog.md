@@ -55,6 +55,8 @@
 - `RouteSlider` added.
 - `DisplayContainer` renamed to `RouteInfoCard`.
 - Small icons added in front of the Input container for POIs.
+- Toggle button has been added to the sidebar to show/hide AQI colors on the map  
+- AQI color display has been implemented on the map 
 
 ### Backend
 - `RouteService` has been refactored to load and save edge data directly from the database instead of file-based storage 
@@ -66,6 +68,25 @@
 - `OSMPreprocessor` has been split into two modules: `OSMDownloader` and `OSMPreprocessor` for better separation of concerns  
 - `geocode_forward` in `main.py` has been modified to only give autofill suggestions based on the chosen `area_config`. Unit tests have also been added for `geocode_forward`.
 - POI are shown with a small icon on the side. New functions in main.py to identify them: def _build_full_address and def _compose_photon_suggestions.
+- `EdgeEnricher` has been simplified and updated  
+  - Edges have been joined with Google `raw_aqi` based on `tile_id`  
+  - AQI has been calculated using `raw_aqi` and `env_influence`  
+  - Creation of `EdgeEnricher` has been moved from `RedisService` to `RouteService`  
+  - `GeoTransformer` has been moved to `utils`  
+  - Tests for `RouteService` have been updated  
+  - Columns `normalized_length` and `normalized_aqi` have been added  
+- GoogleApiService has been refactored  
+  - `get_aq_data_for_tiles` has been updated to fetch tile data in parallel  
+  - `get_current_conditions` has been renamed to `_fetch_single_tile`  
+  - Only `raw_aqi` has been populated; `pm2_5` and `no2` remain placeholders  
+  - `GOOGLE_API_KEY` retrieval has been moved to `settings.py`  
+- Driving table has been extracted from OSM  
+  - Traffic influence for walking edges has been calculated based on nearby driving roads  
+  - Influence depends on distance, lane count, speed limit, and road type  
+  - Results have been saved in the `traffic_influence` column  
+  - `env_influence` column has been created to pass all influences at once to algorithm 
+  - AQI values have been moderated using logarithm to avoid extreme values
+  - Influence values can be modified from `config/influence_weights.py`
 
 ### Database and Cache
 
@@ -74,8 +95,22 @@
 - `DatabaseClient` has been introduced to manage connections, table creation, and GeoDataFrame persistence  
 - Dynamic ORM models have been implemented via `db_models` for area-specific edge and grid tables  
 - PostGIS-based loading for edges and grid tiles has been integrated into both `OSMPreprocessor` and `Grid` modules  
-- Saving to the database has been made available via the manual `invoke populate-database` task  
+- Redis cache has been refactored and test coverage improved  
+- Redis key has been changed to `area_tileid`   
+- `setup.sh` has been added to root directory. This creates tables and populates database. 
+- Invoke task `reset-and-populate-area` has been modified to take argument only about area.
 
 
+
+### Docker and OpenShift
+
+## Sprint 5
+
+
+### Frontend
+
+### Backend
+
+### Database and cache
 
 ### Docker and OpenShift
