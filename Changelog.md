@@ -56,7 +56,8 @@
 - `DisplayContainer` renamed to `RouteInfoCard`.
 - Small icons added in front of the Input container for POIs.
 - Toggle button has been added to the sidebar to show/hide AQI colors on the map  
-- AQI color display has been implemented on the map 
+- AQI color display has been implemented on the map
+- `useHightlightChosenArea.ts` highlights the chosen area by graying out the area outside the bbox.
 - `AreaSelector` has been added, which lets the user choose an area. Map zooms and relocates to the chosen area, and the area highlight changes accordingly.
 - The header has a button for changing the area.
 - An error is given if the user tries to use the current location when outside the chosen area.
@@ -105,9 +106,9 @@
 - `setup.sh` has been added to root directory. This creates tables and populates database. 
 - Invoke task `reset-and-populate-area` has been modified to take argument only about area.
 
-
-
 ### Docker and OpenShift
+
+- The deployment database has been populated with Berlin and Test Area data.
 
 ## Sprint 5
 
@@ -116,6 +117,10 @@
 
 ### Backend
 
+- `save_gdf_by_tile` in `RedisService` has been adjusted so that the tile timeout is 3h instead of 1h.
+
 ### Database and cache
 
 ### Docker and OpenShift
+
+- Resource requests and limits have been adjusted in `deployment.yaml`.
