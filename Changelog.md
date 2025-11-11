@@ -65,6 +65,7 @@
 ### Backend
 - `RouteService` has been refactored to load and save edge data directly from the database instead of file-based storage 
 - `RouteService` and `main` now support slider value for route fetching
+- `RouteAlgorithm` has been refactored to use `igraph` for more efficient graph handling
 - Buffer-based tile selection has been added for routing via `get_tile_ids_by_buffer()` in `DatabaseClient`  
 - Database-backed routing has been integrated with enriched edge data  
 - `testarea` has been added to `AREA_SETTINGS` to enable faster local testing  
@@ -84,6 +85,7 @@
   - `get_current_conditions` has been renamed to `_fetch_single_tile`  
   - Only `raw_aqi` has been populated; `pm2_5` and `no2` remain placeholders  
   - `GOOGLE_API_KEY` retrieval has been moved to `settings.py`  
+. RedisUtils has been renamed to RedisService and moved to the appropriate folder
 - Driving table has been extracted from OSM  
   - Traffic influence for walking edges has been calculated based on nearby driving roads  
   - Influence depends on distance, lane count, speed limit, and road type  
