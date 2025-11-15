@@ -117,11 +117,12 @@
 
 ### Frontend
 
-- Route colours when showing AQ on map have been adjusted to match the US AQI index
+- Route colours when showing AQ on map have been adjusted to match the US AQI index.
 
 ### Backend
 
 - `save_gdf_by_tile` in `RedisService` has been adjusted so that the tile timeout is 3h instead of 1h.
+- `GoogleAPIService` fetches the US AQI index instead of the Universal AQI index.
 
 ### Database and cache
 
@@ -129,3 +130,4 @@
 
 - Resource requests and limits have been adjusted in `deployment.yaml`.
 - Deployment database has been updated with Helsinki and LA data.
+- Deployment database has also been updated with London, Rome and Riyadh data.
