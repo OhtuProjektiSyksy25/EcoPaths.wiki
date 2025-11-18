@@ -127,6 +127,7 @@
 - `save_gdf_by_tile` in `RedisService` has been adjusted so that the tile timeout is 3h instead of 1h.
 - `GoogleAPIService` fetches the US AQI index instead of the Universal AQI index.
 - `aqi_comparison_utils.py` has been added to calculate AQI differences between routes with Fastest Route as a baseline
+- Add `logging` class / module. Check Logging documentation from wiki.
 
 ### Database and cache
 
