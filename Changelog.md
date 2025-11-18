@@ -118,11 +118,15 @@
 ### Frontend
 
 - Route colours when showing AQ on map have been adjusted to match the US AQI index.
+- RouteInfoCards can be clicked. When clicked:
+  - The  chosen RouteInfoCard and it's route on the map are highlighted while the others are grayed out.
+  - AQI comparisons are shown on the RouteInfoCard.
 
 ### Backend
 
 - `save_gdf_by_tile` in `RedisService` has been adjusted so that the tile timeout is 3h instead of 1h.
 - `GoogleAPIService` fetches the US AQI index instead of the Universal AQI index.
+- `aqi_comparison_utils.py` has been added to calculate AQI differences between routes with Fastest Route as a baseline
 
 ### Database and cache
 
