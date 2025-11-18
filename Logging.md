@@ -6,7 +6,6 @@ It provides:
 
 - Dual output: **stdout (human readable)** and **file (JSON)**
 - Structured fields (`extra_data`)
-- Helpers for common events
 
 ---
 
