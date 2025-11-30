@@ -121,6 +121,7 @@
 - RouteInfoCards can be clicked. When clicked:
   - The  chosen RouteInfoCard and it's route on the map are highlighted while the others are grayed out.
   - AQI comparisons are shown on the RouteInfoCard.
+- App configured for mobile use with sidebar being collapsible in stages.
 
 ### Backend
 
