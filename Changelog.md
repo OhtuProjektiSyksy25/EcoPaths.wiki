@@ -137,3 +137,21 @@
 - Resource requests and limits have been adjusted in `deployment.yaml`.
 - Deployment database has been updated with Helsinki and LA data.
 - Deployment database has also been updated with London, Rome and Riyadh data.
+
+## Sprint 6
+
+
+### Frontend
+
+
+### Backend
+
+- Created a fallback for Photon using Geoapify.
+
+### Database and cache
+
+### Docker and OpenShift
+
+- The app always updates to the newest version (no caching to the older versions of the app).
+- Resource requests and limits have been adjusted in `deployment.yaml`.
+- Inject MapBox token into the app container at runtime instead of baking it into the image.
