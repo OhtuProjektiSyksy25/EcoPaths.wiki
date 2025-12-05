@@ -1,3 +1,12 @@
+# Overview
+
+The deployment uses a two-stage Docker build.
+
+The OpenShift deployment uses a PostgreSQL+PostGIS database managed by the University of Helsinki and Upstash for Redis. 
+
+
+The deployment connects to the database using ConfigMap.
+
 # Docker and Openshift Manual
 
 This manual provides instructions for **building**, **testing**, and **deploying** the EcoPaths application using **Docker** and **OpenShift**.
