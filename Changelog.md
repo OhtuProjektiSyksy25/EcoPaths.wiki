@@ -142,7 +142,10 @@
 
 
 ### Frontend
-
+- SideBar can now be adjusted freely on mobile, no more stages. 
+- SideBar is now scrollable.
+- User now gets errors as pop-ups.
+- Input boxes are now easier to clear. On desktop, clicking an input box selects all text, while mobile users can use dedicated buttons.
 
 ### Backend
 
