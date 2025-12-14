@@ -1,11 +1,23 @@
-# Overview
+# Docker and OpenShift Deployment Overview
 
-The deployment uses a two-stage Docker build.
+EcoPaths is containerized using Docker and deployed to OpenShift through a CI/CD pipeline implemented with GitHub Actions.
 
-The OpenShift deployment uses a PostgreSQL+PostGIS database managed by the University of Helsinki and Upstash for Redis. 
+## Docker Image Build
 
+The application is built using a multi-stage Docker build. In the first stage, the frontend is compiled into static assets. In the second stage, the backend is built and used as the final runtime image, which also serves the compiled frontend. All environment-specific configuration is injected at runtime.
 
-The deployment connects to the database using ConfigMap.
+## CI/CD Pipeline
+
+Docker images are built and published automatically via GitHub Actions whenever changes are pushed to the `main` branch. Each build is pushed to Docker Hub with two tags: a stable `ecopaths:staging` tag and a commit-specific `<git-sha>` tag. This approach enables both easy deployment of the latest version and reliable traceability for rollbacks.
+
+## OpenShift Deployment
+
+The application is deployed to OpenShift as a single replica and exposes port 8000, which serves both the backend API and the frontend application. Image updates are handled through an OpenShift ImageStream trigger, allowing the deployment to automatically redeploy whenever a new `ecopaths:staging` image becomes available.
+
+## Configuration and Secrets Management
+
+Application configuration is provided to the container via environment variables sourced from OpenShift ConfigMaps and Secrets. The PostgreSQL + PostGIS database connection string (`DB_URL`) is supplied through a ConfigMap, while sensitive values such as API keys and Redis connection details are stored in Secrets. The Redis service is provided through Upstash, and the PostgreSQL + PostGIS database is managed by the University of Helsinki.
+
 
 # Docker and Openshift Manual
 
